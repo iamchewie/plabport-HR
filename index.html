@@ -2065,6 +2065,22 @@ body:has(#board:not([hidden])) .top {
 }
 </style>
     <!-- V2.5: clarity review; no changes to existing score keys or sheet storage -->
+<style>
+/* Captain Service — sage / cream, shared Passport Control */
+.hr-ticket .hr-mode-link { border:0; background:none; color:#336b58; font-size:14px; margin:12px auto 0; display:block; }
+#hrCaptainScreen { max-width:1250px; }
+.hrc-hero { background:linear-gradient(110deg,#173e51,#336b58); color:white; border-radius:20px; padding:25px 28px; display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+.hrc-hero .eyebrow {color:#f5e5c7} .hrc-hero h1 {font-size:clamp(25px,4vw,39px); margin:5px 0;} .hrc-hero p {margin:0;color:#e6f1e7;} .hrc-hero button {color:white;background:#ffffff20;border-color:#ffffff50;}
+.hrc-heading {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+.hrc-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0;}
+.hrc-stat {background:#e6eee5;border-radius:14px;padding:15px;min-width:0;} .hrc-stat:nth-child(2){background:#f5e8d0;} .hrc-stat:nth-child(3){background:#dcebdd;} .hrc-stat strong{display:block;font-size:29px;line-height:1.25;} .hrc-stat small{display:block;}
+.hrc-filters {display:grid;grid-template-columns:1fr 1fr;gap:12px;} .hrc-filters select,.hrc-filters input,#hrGradeForm select,#hrUnitPick {width:100%;min-width:0;padding:10px 12px;border:1px solid #cbd9d0;border-radius:10px;font:inherit;color:var(--ink);background:#fff;}
+#hrCaptainScreen table {min-width:650px;} #hrRecord table {min-width:620px;} .hrc-status {display:inline-block;padding:4px 9px;border-radius:8px;font-size:13px;background:#e9eee9;} .hrc-status[data-state=pending]{background:#f5e8d0;color:#775c28;} .hrc-status[data-state=graded]{background:#dcebdd;color:#285944;}
+.hrc-answer {white-space:pre-wrap;overflow-wrap:anywhere;background:#f7faf6;border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0 14px;}
+.hrc-rubric {display:grid;grid-template-columns:1fr minmax(95px,140px);gap:8px;align-items:center;} .hrc-rubric label{margin:0;}
+.hrc-record-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;} .hrc-record-head h2{margin:0;}
+@media(max-width:650px){.hrc-hero{padding:18px;align-items:flex-start;flex-direction:column}.hrc-stats{gap:6px}.hrc-stat{padding:10px 7px;font-size:12px}.hrc-stat strong{font-size:24px}.hrc-stat small{font-size:11px}.hrc-filters{grid-template-columns:1fr} #hrCaptainScreen .panel{padding:15px}.hrc-rubric{grid-template-columns:1fr 95px}}
+</style>
   </head>
   <body>
     <header class="top">
@@ -2098,7 +2114,7 @@ body:has(#board:not([hidden])) .top {
         </div>
       </div>
       <div class="panel login-form hr-ticket">
-        <div class="hr-ticket-top"><span>PASSENGER SERVICE</span><span>GATE HR</span>
+        <div class="hr-ticket-top"><span id="hrTicketMode">PASSENGER SERVICE</span><span>GATE HR</span>
         </div>
         <div class="hr-ticket-body">
           <div class="hr-passport-icon">
@@ -2111,7 +2127,7 @@ body:has(#board:not([hidden])) .top {
               <path d="m60 53 5 2 1 12 14 3v4l-14 1-3 10-4-1 1-10-11-3v-4l12-1z" fill="#eacb86" stroke="#245568" stroke-width="1.7"/>
             </svg>
           </div>
-          <div class="eyebrow">PASSPORT CONTROL</div>
+          <div id="hrStudentTicket"><div class="eyebrow">PASSPORT CONTROL</div>
           <h2>Welcome aboard!</h2>
           <h3>Human Relations · ง33202</h3>
           <p class="hr-ticket-description">มนุษยสัมพันธ์ในการทำงาน<br>เข้าสู่ระบบเพื่อเรียนและติดตามความคืบหน้า</p>
@@ -2120,6 +2136,15 @@ body:has(#board:not([hidden])) .top {
           <div id="loginFeedback" class="hr-login-feedback" role="status" aria-live="polite" hidden>
           </div>
           <p class="hr-login-small">ⓘ สำหรับนักเรียนชั้น ม.6/1</p>
+          <button type="button" class="hr-mode-link" id="hrToCaptain">Captain’s Desk · สำหรับครู →</button></div>
+          <div id="hrCaptainTicket" hidden>
+            <div class="eyebrow">CAPTAIN SERVICE</div>
+            <h2>Captain’s Assessment Desk</h2><h3>Human Relations · ง33202</h3>
+            <p class="hr-ticket-description">ตรวจภารกิจและประเมินผลการเรียน<br>สำหรับคุณครูผู้สอน</p>
+            <form id="hrCaptainForm" style="text-align:left"><label for="hrCaptainPassword">Captain Access <small>รหัสกัปตัน</small></label><input type="password" id="hrCaptainPassword" required autocomplete="current-password" maxlength="200" placeholder="กรอกรหัสกัปตัน"><button class="primary wide" id="hrCaptainLoginBtn">เข้าสู่ Captain’s Desk →</button></form>
+            <p id="hrCaptainLoginMessage" class="muted mini" role="status" aria-live="polite"></p>
+            <button type="button" class="hr-mode-link" id="hrToStudent">← กลับสู่หน้าเข้าสู่ระบบนักเรียน</button>
+          </div>
           <p id="jsWarning" class="note">กรุณาเปิดผ่านเว็บไซต์ที่รองรับ JavaScript</p>
         </div>
         <div class="hr-ticket-foot">
@@ -2128,6 +2153,22 @@ body:has(#board:not([hidden])) .top {
         </div>
       </div>
     </section>
+<section id="hrCaptainScreen" class="shell" hidden>
+  <header class="hrc-hero">
+    <div><div class="eyebrow">PLAB-PORT · GATE HR · CAPTAIN SERVICE</div><h1>Welcome, Captain Chewy!</h1><p>Human Relations · ห้องตรวจประเมินผลการเรียน</p></div>
+    <button id="hrCaptainLogout">← ออกจากระบบ</button>
+  </header>
+  <section class="panel">
+    <div class="hrc-heading"><div><div class="eyebrow">ง33202 · ม.6/1</div><h2>Assessment Overview</h2><p class="muted">ตรวจภารกิจรายบทและติดตามผลการเรียนของนักเรียนทั้งห้อง</p></div><button id="hrCaptainRefresh">↻ รีเฟรชข้อมูล</button></div>
+    <label for="hrUnitPick">บทเรียน · Destination</label><select id="hrUnitPick"></select>
+    <p id="hrCaptainCount" class="muted mini"></p>
+    <div class="hrc-stats"><div class="hrc-stat"><small>SUBMITTED</small><strong id="hrSubmitted">—</strong>ส่งภารกิจแล้ว</div><div class="hrc-stat"><small>AWAITING ASSESSMENT</small><strong id="hrAwaiting">—</strong>รอตรวจ</div><div class="hrc-stat"><small>ASSESSED</small><strong id="hrAssessed">—</strong>ประเมินแล้ว</div></div>
+    <div class="hrc-filters"><div><label for="hrStatusFilter">สถานะ</label><select id="hrStatusFilter"><option value="all">ทั้งหมด</option><option value="pending">รอตรวจ</option><option value="graded">ประเมินแล้ว</option><option value="new">ยังไม่ส่ง</option><option value="unknown">ข้อมูลไม่พร้อม</option></select></div><div><label for="hrSearch">ค้นหานักเรียน</label><input id="hrSearch" placeholder="ชื่อหรือรหัสนักเรียน"></div></div>
+    <p id="hrCaptainMessage" role="status" class="muted mini"></p>
+    <div class="tablewrap"><table><thead><tr><th>นักเรียน</th><th>Quiz /5</th><th>ภารกิจ</th><th>รวม</th><th>สถานะ</th><th>ตรวจงาน</th></tr></thead><tbody id="hrCaptainRows"></tbody></table></div>
+  </section>
+  <section id="hrCaptainDetail" class="panel" hidden></section>
+</section>
     <section id="board" class="shell" hidden>
       <section class="panel course-hero">
         <div>
@@ -2138,6 +2179,7 @@ body:has(#board:not([hidden])) .top {
         <div id="boardArt" class="hero-cast" aria-label="ตัวละครในบทเรียน">
         </div>
       </section>
+      <section class="panel" style="padding:18px 22px"><div class="hrc-record-head"><div><div class="eyebrow">PASSENGER COLLECTION</div><h2>My Flight Record</h2><small>ตรวจสอบงานและคะแนนประเมินทั้ง 8 บท</small></div><button class="primary" id="hrRecordToggle" aria-expanded="false" aria-controls="hrRecord">เปิด / ปิดผลการเรียน →</button></div><div id="hrRecord" hidden><p id="hrRecordSummary" class="note" style="margin-top:15px"></p><div class="tablewrap"><table><thead><tr><th>Destination</th><th>Quiz /5</th><th>ภารกิจ</th><th>รวม</th><th>สถานะ</th></tr></thead><tbody id="hrRecordRows"></tbody></table></div></div></section>
       <div class="progress-line">
         <h2>Choose your gate</h2><span class="pill gate-access">เปิดให้เรียน 8 บท</span>
       </div>
@@ -7604,142 +7646,170 @@ function hxRender() {
         hxStamp();
     hxChrome();
 }
+// Captain Service: separate teacher session; no teacher password in this HTML.
+let hrCaptainToken = '', hrCaptainStudents = [], hrCaptainSeq = 0, hrCaptainBusy = false;
+const hrStudentTicket = $('#hrStudentTicket');
+const hrCaptainTicket = $('#hrCaptainTicket');
+function hrLoginMode(teacher) {
+    if ($('#loginBtn').disabled || hrCaptainBusy) return;
+    hrStudentTicket.hidden = teacher;
+    hrCaptainTicket.hidden = !teacher;
+    $('#hrTicketMode').textContent = teacher ? 'CAPTAIN SERVICE' : 'PASSENGER SERVICE';
+    $('#hrCaptainPassword').value = '';
+    notice('');
+    $('#hrCaptainLoginMessage').textContent = '';
+    (teacher ? $('#hrCaptainPassword') : $('#sid')).focus();
+}
+$('#hrToCaptain').onclick = () => hrLoginMode(true);
+$('#hrToStudent').onclick = () => hrLoginMode(false);
+function hrCapi(action, data = {}, token = hrCaptainToken) {
+    return api(action, {...data, ...(token ? {captainToken:token} : {})}, null);
+}
+function hrCapSetBusy(busy) {
+    hrCaptainBusy=busy;
+    ['hrCaptainLoginBtn','hrToStudent','hrCaptainRefresh','hrCaptainLogout','hrUnitPick','hrStatusFilter','hrSearch'].forEach(id=>$('#'+id).disabled=busy);
+    $('#hrCaptainScreen').querySelectorAll('[data-hr-review],#hrGradeSave,#hrDetailClose').forEach(b=>b.disabled=busy);
+}
+$('#hrCaptainForm').onsubmit = async e => {
+    e.preventDefault();
+    if (hrCaptainBusy || session) return;
+    const msg=$('#hrCaptainLoginMessage'), btn=$('#hrCaptainLoginBtn');
+    hrCapSetBusy(true); btn.textContent='กำลังตรวจสอบรหัส…'; msg.textContent='';
+    try {
+        const r=await hrCapi('captainLogin',{password:$('#hrCaptainPassword').value},'');
+        if (!r.captainToken) throw Error('ไม่พบเซสชันกัปตัน');
+        hrCaptainToken=r.captainToken;
+        $('#hrCaptainPassword').value='';
+        $('#loginScreen').hidden=true;
+        $('#hrCaptainScreen').hidden=false;
+        $('#hrUnitPick').value='01'; $('#hrSearch').value=''; $('#hrStatusFilter').value='all';
+        $('#hrCaptainDetail').hidden=true;
+        notice(''); window.scrollTo(0,0);
+        await hrCapLoad();
+    } catch(e) { msg.textContent=e.message; }
+    finally {hrCapSetBusy(false); btn.textContent='เข้าสู่ Captain’s Desk →';}
+};
+const hrUnitOptions = destinations.map((d,i)=>`<option value="${String(i+1).padStart(2,'0')}">Destination ${String(i+1).padStart(2,'0')} · ${esc(d[0])}</option>`).join('');
+$('#hrUnitPick').innerHTML=hrUnitOptions;
+const hrMissionMax = u => u==='08'?10:5;
+const hrNum = (n, max) => n==null?'—':`${n}/${max}`;
+function hrCapState(a) {
+    if (!a || a.unavailable) return ['unknown','ข้อมูลไม่พร้อม'];
+    if (a.missionSubmitted && a.missionScore!=null) return ['graded','ประเมินแล้ว'];
+    if (a.missionSubmitted) return ['pending','รอตรวจ'];
+    return ['new',a.started?'กำลังเรียน · ยังไม่ส่ง':'ยังไม่ส่ง'];
+}
+function hrCapRender() {
+    const u=$('#hrUnitPick').value, filter=$('#hrStatusFilter').value, q=$('#hrSearch').value.trim().toLowerCase();
+    const rows=hrCaptainStudents.map(st=>({st,a:st.units[u]}));
+    $('#hrSubmitted').textContent=rows.filter(x=>x.a?.missionSubmitted).length;
+    $('#hrAwaiting').textContent=rows.filter(x=>hrCapState(x.a)[0]==='pending').length;
+    $('#hrAssessed').textContent=rows.filter(x=>hrCapState(x.a)[0]==='graded').length;
+    const visible=rows.filter(({st,a})=>(filter==='all'||hrCapState(a)[0]===filter)&&`${st.id} ${st.name}`.toLowerCase().includes(q));
+    $('#hrCaptainRows').innerHTML=visible.map(({st,a})=>{
+        const [kind,label]=hrCapState(a);
+        return `<tr><td><b>${esc(st.name)}</b><br><small>${esc(st.id)} · ${esc(st.className)}</small></td><td>${hrNum(a?.quizScore,5)}</td><td>${hrNum(a?.missionScore,hrMissionMax(u))}</td><td>${hrNum(a?.total,hrMissionMax(u)+5)}</td><td><span class="hrc-status" data-state="${kind}">${label}</span></td><td>${a?.missionSubmitted&&!a.unavailable?`<button data-hr-review="${esc(st.id)}" ${hrCaptainBusy?'disabled':''}>${kind==='graded'?'ดู / แก้คะแนน':'ตรวจงาน'} →</button>`:'—'}</td></tr>`;
+    }).join('')||'<tr><td colspan="6">ไม่พบรายการตามตัวกรอง</td></tr>';
+    $('#hrCaptainRows').querySelectorAll('[data-hr-review]').forEach(b=>b.onclick=()=>hrCapOpen(b.dataset.hrReview,u));
+}
+async function hrCapLoad() {
+    const tok=hrCaptainToken, seq=++hrCaptainSeq;
+    $('#hrCaptainMessage').textContent='กำลังโหลดรายชื่อและผลการเรียน…';
+    try {
+        const r=await hrCapi('captainOverview',{},tok);
+        if (seq!==hrCaptainSeq||tok!==hrCaptainToken) return;
+        hrCaptainStudents=r.students||[];
+        $('#hrCaptainCount').textContent=`${hrCaptainStudents.length} นักเรียน · 8 Destinations`;
+        $('#hrCaptainMessage').textContent=r.duplicateIds?`พบรหัสนักเรียนซ้ำ ${r.duplicateIds} รายการ ไม่แสดงข้อมูลที่ซ้ำ กรุณาตรวจ Student_List`:'ข้อมูลล่าสุดจากระบบ · คะแนนภารกิจประเมินโดย Captain Chewy';
+        hrCapRender();
+    } catch(e) {
+        if (seq===hrCaptainSeq) $('#hrCaptainMessage').textContent='โหลดไม่สำเร็จ · '+e.message+' · กดรีเฟรชเพื่อทดลองอีกครั้ง';
+    }
+}
+$('#hrCaptainRefresh').onclick=async()=>{if(hrCaptainBusy)return;hrCapSetBusy(true);try{await hrCapLoad();}finally{hrCapSetBusy(false);}};
+$('#hrUnitPick').onchange=()=>{$('#hrCaptainDetail').hidden=true;hrCapRender();};
+$('#hrStatusFilter').onchange=hrCapRender;
+$('#hrSearch').oninput=hrCapRender;
+$('#hrCaptainLogout').onclick=async()=>{
+    if(hrCaptainBusy)return;
+    const tok=hrCaptainToken; hrCaptainToken='';hrCaptainSeq++;hrCaptainStudents=[];
+    $('#hrCaptainRows').replaceChildren();$('#hrCaptainDetail').replaceChildren();$('#hrCaptainDetail').hidden=true;
+    $('#hrCaptainScreen').hidden=true;$('#loginScreen').hidden=false;
+    hrLoginMode(true); void hrCapi('captainLogout',{},tok).catch(()=>{});
+};
+async function hrCapOpen(id,u) {
+    if(hrCaptainBusy)return;
+    hrCapSetBusy(true); const msg=$('#hrCaptainMessage'); msg.textContent='กำลังโหลดภารกิจ…';
+    try { const r=await hrCapi('captainDetail',{studentId:id,unit:u});hrCapDetail(r);msg.textContent=''; }
+    catch(e){msg.textContent=e.message;}
+    finally{hrCapSetBusy(false);}
+}
+function hrCriteria(u) {
+    if(u==='08') return ['ความสัมพันธ์และบทบาท · ส่วน 01–02','รู้จักตนเองและแผนพัฒนานิสัย · ส่วน 03–04','การตัดสินใจอย่างมีคุณธรรม · ส่วน 05','การจัดงบและหลักความพอเพียง · ส่วน 06','แผนชีวิตและแผนสำรอง · ส่วน 07–08'];
+    if(u==='04') return questions;
+    if(u==='05') return [0,1,3,4,5].map((i,j)=>j===1?'บท 5.2–5.3 · '+D5titles[1]+' / '+D5titles[2]:D5titles[i]);
+    return HX[u].fields.map(f=>f[0]);
+}
+function hrMissionBody(r) {
+    const u=r.unit,m=r.mission;
+    if(!m)return '<p>ยังไม่มีภารกิจส่งตรวจ</p>';
+    let out='';
+    if(u==='05'&&Array.isArray(m.parts)) {
+        out+=`<p><b>ตัวละคร:</b> ${esc(m.character||'—')}</p>`;
+        out+=m.parts.map((part,i)=>`<h3>5.${i+1} · ${esc(D5titles[i])}</h3>`+part.map((v,j)=>`<b>${esc(D5fields[i][j][0])}</b><div class="hrc-answer">${esc(v)}</div>`).join('')).join('');
+    } else {
+        if(HX[u])out+=`<div class="note">${esc(HX[u].case)}</div>`;
+        out+=(m.answers||[]).map((v,i)=>`<h3>${i+1} · ${esc(u==='04'?questions[i]:HX[u]?.fields[i]?.[0]||'คำตอบ')}</h3>${u==='04'?`<p class="muted">${esc(missionGuides[i]?.guide||'')}</p>`:HX[u]?`<p class="muted">${esc(HX[u].fields[i]?.[1]||'')}</p>`:''}<div class="hrc-answer">${esc(v)}</div>`).join('');
+    }
+    const draft=m.draft||{};
+    if(u==='04'&&Array.isArray(m.path)) {
+        let node='s1';out+='<h3>เส้นทางสถานการณ์ที่เลือก</h3>';
+        m.path.forEach((choice,i)=>{const step=data[node], opt=step?.options?.[choice];if(opt){out+=`<div class="hrc-answer">${esc(step.title)}\n${esc(opt[0])}</div>`;node=opt[2];}});
+    }
+    if(Array.isArray(draft.path)&&draft.path.length)out+=`<h3>เส้นทางสถานการณ์</h3><p>${draft.path.map((v,i)=>`ฉาก ${i+1}: ทางเลือก ${'AB'[v]||'—'}`).join(' · ')}</p>`;
+    if(u==='06'&&Array.isArray(draft.days))out+=`<h3>Habit Tracker · ${esc(draft.habitMode||'')}</h3>`+draft.days.map((d,i)=>`<div class="hrc-answer">วันที่ ${i+1} · ${esc(d.status)}\n${esc(d.note)}</div>`).join('');
+    if(u==='08'&&Array.isArray(draft.budget))out+='<h3>งบประมาณจำลอง</h3>'+draft.budget.map((v,i)=>`<p>${esc(['ค่าอาหาร','ที่พัก','เดินทาง','ค่าใช้จ่ายยืดหยุ่น','เงินสำรอง'][i])} : ${esc(String(v))} บาท</p>`).join('')+`<p>รวม ${draft.budget.reduce((a,b)=>a+b,0)} บาท</p>`;
+    return out;
+}
+function hrCapDetail(r, scroll=true) {
+    const section=$('#hrCaptainDetail'),u=r.unit,max=hrMissionMax(u),q=r.summary;
+    section.hidden=false;
+    section.innerHTML=`<div class="hrc-heading"><div><div class="eyebrow">MISSION REVIEW · DESTINATION ${u}</div><h2>${esc(r.student.name)}</h2><p>${esc(r.student.id)} · ${esc(destinations[Number(u)-1][0])}</p></div><button id="hrDetailClose">ปิดหน้าตรวจ ×</button></div><p class="note">Quiz ${hrNum(q.quizScore,5)} · ภารกิจ ${hrNum(q.missionScore,max)} · รวม ${hrNum(q.total,max+5)}</p>${hrMissionBody(r)}${r.mission?`<form id="hrGradeForm"><h3>Captain’s Rubric · ${max} คะแนน</h3><p class="muted">ประเมินจากความครบถ้วนและเหตุผลของชิ้นงาน ไม่ตัดสินคุณค่าของบุคคล · ${u==='08'?'0 = ไม่มีหลักฐานตรงเกณฑ์ / 1 = มีบางส่วน / 2 = ครบและมีเหตุผล':'0 = ไม่มีหลักฐานตรงเกณฑ์ / 0.5 = มีบางส่วน / 1 = ครบและมีเหตุผล'}</p><div class="hrc-rubric">${hrCriteria(u).map((label,i)=>`<label for="hrRubric${i}">${i+1}. ${esc(label)}</label><select required id="hrRubric${i}"><option value="">เลือกคะแนน</option>${(u==='08'?[0,1,2]:[0,0.5,1]).map(v=>`<option value="${v}" ${r.rubric?.[i]===v?'selected':''}>${v}</option>`).join('')}</select>`).join('')}</div><h3>รวมภารกิจ <span id="hrGradeTotal">—</span> / ${max}</h3><label for="hrTeacherFeedback">Feedback · บันทึกสำหรับครู</label><textarea id="hrTeacherFeedback" maxlength="2000" placeholder="ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)">${esc(r.feedback||'')}</textarea><button type="submit" class="primary wide" id="hrGradeSave">บันทึกผลประเมิน →</button><p id="hrGradeMessage" role="status" class="mini"></p></form>`:''}`;
+    $('#hrDetailClose').onclick=()=>{section.hidden=true;};
+    if(r.mission){
+        const values=()=>Array.from({length:5},(_,i)=>$('#hrRubric'+i).value);
+        const total=()=>{const v=values();$('#hrGradeTotal').textContent=v.every(x=>x!=='')?v.reduce((a,b)=>a+Number(b),0):'—';};
+        $('#hrGradeForm').querySelectorAll('select').forEach(el=>el.onchange=total);total();
+        $('#hrGradeForm').onsubmit=async e=>{
+            e.preventDefault();if(hrCaptainBusy)return;
+            const v=values();if(v.some(x=>x===''))return;
+            hrCapSetBusy(true);const msg=$('#hrGradeMessage');msg.textContent='กำลังบันทึก…';
+            try{
+                const fresh=await hrCapi('captainGrade',{studentId:r.student.id,unit:u,rubric:v.map(Number),feedback:$('#hrTeacherFeedback').value});
+                const st=hrCaptainStudents.find(x=>x.id===r.student.id);if(st)st.units[u]=fresh.item;
+                hrCapRender();hrCapDetail(fresh,false);$('#hrGradeMessage').textContent='✓ บันทึกคะแนนเรียบร้อยแล้ว';
+            }catch(e){msg.textContent=e.message;}
+            finally{hrCapSetBusy(false);}
+        };
+    }
+    if(scroll)section.scrollIntoView({behavior:'smooth',block:'start'});
+}
+// Student score overview — no second password, existing server-confirmed board data.
+function hrRecordRender() {
+    const rows=destinations.map((d,i)=>({d,u:String(i+1).padStart(2,'0'),a:boardOverview[String(i+1).padStart(2,'0')]}));
+    const total=rows.reduce((sum,{a})=>sum+(a?.total??0),0), known=rows.filter(({a})=>a?.total!=null);
+    $('#hrRecordSummary').textContent=`คะแนนที่รวมได้แล้ว ${total} / 85 คะแนน · มีคะแนนครบทั้งสองส่วน ${known.length}/8 บท (ยังไม่ใช่คะแนนตัดเกรด)`;
+    $('#hrRecordRows').innerHTML=rows.map(({d,u,a})=>`<tr><td><b>D${u} · ${esc(d[0])}</b><br><small>${esc(d[1])}</small></td><td>${hrNum(a?.quizScore,5)}</td><td>${hrNum(a?.missionScore,hrMissionMax(u))}</td><td>${hrNum(a?.total,hrMissionMax(u)+5)}</td><td>${esc(boardStatusFor(a).label)}${a?.missionSubmitted&&a?.missionScore==null?'<br><small>รอตรวจภารกิจ</small>':''}</td></tr>`).join('');
+}
+$('#hrRecordToggle').onclick=()=>{
+    const panel=$('#hrRecord');panel.hidden=!panel.hidden;$('#hrRecordToggle').setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden){hrRecordRender();panel.scrollIntoView({behavior:'smooth',block:'start'});void refreshBoardOverview();}
+};
+const hrOriginalPaintBoard=paintBoard;
+paintBoard=function(){hrOriginalPaintBoard();if(!$('#hrRecord').hidden)hrRecordRender();};
+const hrOriginalEnter=enter;
+enter=function(r){$('#hrRecord').hidden=true;$('#hrRecordToggle').setAttribute('aria-expanded','false');hrOriginalEnter(r);};
+
 </script>
   </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
